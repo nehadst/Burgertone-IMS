@@ -29,8 +29,12 @@ def load_folder(folder: Path, aliases: Aliases) -> LoadResult:
     problems: list[str] = []
     files = sorted(p for p in folder.rglob("*.csv") if p.is_file())
     for path in files:
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
+        if not text.strip():
+            problems.append(f"{path.name}: empty file (failed download?), day treated as missing")
+            continue
         try:
-            reports = parse_file(path.name, path.read_text(encoding="utf-8-sig", errors="replace"))
+            reports = parse_file(path.name, text)
         except (ParseError, ValueError) as exc:
             problems.append(f"{path.name}: {exc}")
             continue
@@ -40,7 +44,9 @@ def load_folder(folder: Path, aliases: Aliases) -> LoadResult:
             report_days.add(rep.day)
             problems.extend(f"{path.name}: {w}" for w in rep.warnings)
             for name, qty, amount in rep.items:
-                rows.append((rep.day, aliases.canonical(name), qty, amount))
+                item = aliases.canonical(name)
+                if item is not None:  # None = not a menu item ("To Go", gift cards)
+                    rows.append((rep.day, item, qty, amount))
 
     df = pd.DataFrame(rows, columns=["date", "item", "qty", "sales"])
     if not df.empty:

@@ -183,9 +183,33 @@ def parse_table(text: str) -> list[DayReport]:
     return list(by_day.values())
 
 
+def parse_day_table(text: str, day: date) -> DayReport:
+    """One day's items as a plain table (item_name, quantity, sales, ...). Header only = closed."""
+    rows = _rows(text)
+    header = [h.lower() for h in rows[0]]
+    name_i = _find_col(header, ("item_name",) + NAME_HEADERS)
+    qty_i = _find_col(header, QTY_HEADERS)
+    sales_i = _find_col(header, SALES_HEADERS)
+    rep = DayReport(day=day)
+    for row in rows[1:]:
+        if _is_blank(row) or len(row) <= max(name_i, qty_i):
+            continue
+        name = row[name_i]
+        if not name or TOTAL_RE.match(name):
+            continue
+        qty = parse_money(row[qty_i])
+        sales = parse_money(row[sales_i]) if sales_i is not None and sales_i < len(row) else 0.0
+        if qty or sales:
+            rep.items.append((name, qty, sales))
+    return rep
+
+
 def parse_file(name: str, text: str) -> list[DayReport]:
     first = _rows(text[:2000])[:1]
     header = [h.lower() for h in first[0]] if first else []
-    if _find_col(header, ("date", "business date")) is not None and _find_col(header, QTY_HEADERS) is not None:
+    has_qty = _find_col(header, QTY_HEADERS) is not None
+    if has_qty and _find_col(header, ("date", "business date")) is not None:
         return parse_table(text)
+    if has_qty and _find_col(header, ("item_name",) + NAME_HEADERS) is not None:
+        return [parse_day_table(text, date_from_filename(name))]
     return [parse_touchbistro(text, date_from_filename(name))]

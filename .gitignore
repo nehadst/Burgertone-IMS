@@ -25,3 +25,5 @@ login_error.png
 # misc
 .DS_Store
 node_modules/
+data/archive/
+data/daily_totals.csv

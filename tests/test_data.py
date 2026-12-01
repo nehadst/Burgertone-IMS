@@ -72,6 +72,23 @@ def test_plain_table_format():
     assert {r.day: r.items for r in reps} == {date(2025, 1, 1): [("Classic", 3.0, 29.97)], date(2025, 1, 2): [("Classic", 1.0, 9.99)]}
 
 
+def test_day_table_from_scraper():
+    text = ("item_name,quantity,sales,gross_sales,void_quantity,menu_group,sales_category\n"
+            "Classic Burger Combo 1,19.0,352.87,352.87,0.0,Combos 1,Food\nToneSauce,7.0,0.00,0.00,0.0,Sides,Sides\n")
+    rep = parse_file("2025-03-16.csv", text)[0]
+    assert rep.day == date(2025, 3, 16)
+    assert rep.items == [("Classic Burger Combo 1", 19.0, 352.87), ("ToneSauce", 7.0, 0.0)]
+    closed = parse_file("2025-12-25.csv", "item_name,quantity,sales,gross_sales,void_quantity,menu_group,sales_category\n")[0]
+    assert closed.items == [] and closed.day == date(2025, 12, 25)
+
+
+def test_aliases_ignore_non_items(tmp_path):
+    aliases = Aliases(tmp_path / "aliases.json")
+    assert aliases.canonical("To Go") is None
+    assert aliases.canonical("Album (Veggie Fries") == "Loaded Fries"
+    assert aliases.canonical("Rock Burger Combo") == "Rock Combo"
+
+
 def test_aliases_are_exact_not_partial(tmp_path):
     aliases = Aliases(tmp_path / "aliases.json")
     assert aliases.canonical("Clssic Combo") == "Classic Combo"

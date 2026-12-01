@@ -219,6 +219,8 @@ RECIPES.update(
         "Poutine": {**_FRIES, "Cheese curds": 100, "Gravy": 150},
         "Loaded Fries": {**_FRIES, "Shredded cheese": 50, "Sour cream": 30, "Green onions": 10, "Tomatoes": 25},
         "Chicken Tenders": {"Chicken tenders": 3, **_FRIES},
+        "Chicken Dance Combo": {"Chicken tenders": 3, **_FRIES, **_POP_CAN},
+        "Gravy": {"Gravy": 120},
         "Milkshake": {"Ice cream": 300, "Milk": 150},
         "Canned Pop": dict(_POP_CAN),
         "Student Special Classic + Pop": {**_BURGERS["Classic"], **_POP_CAN},
