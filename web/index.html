@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burgertone IMS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/"><b>Burgertone</b><span>Inventory</span></a>
+      <nav id="nav">
+        <a href="#/" data-page="overview">Overview</a>
+        <a href="#/sales" data-page="sales">Sales</a>
+        <a href="#/forecast" data-page="forecast">Forecast</a>
+        <a href="#/inventory" data-page="inventory">Inventory</a>
+        <a href="#/recipes" data-page="recipes">Recipes</a>
+        <a href="#/model" data-page="model">Model</a>
+      </nav>
+      <div class="status-area" id="status-area"></div>
+    </div>
+  </header>
+  <main id="view"><div class="empty">Loading…</div></main>
+  <input type="file" id="upload-input" accept=".csv" multiple hidden>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

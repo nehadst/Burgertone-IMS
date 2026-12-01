@@ -1,10 +1,27 @@
+# secrets
 .env
-node_modules/
 credentials/
-scraper.log
-burgertone-credentials.json
+*credentials*.json
 
-package-lock.json
-package.json
-chromedriver-win64/
+# local data (sales exports and the stock database stay on your machine)
+data/reports/
+data/demo/
+data/.cache/
+data/*.db
+data/downloads/
+
+# python
+.venv/
 venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# scraper leftovers
+scraper.log
+*_screenshot_*.png
+login_error.png
+
+# misc
+.DS_Store
+node_modules/

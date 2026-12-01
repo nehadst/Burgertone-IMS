@@ -1,0 +1,4 @@
+# Only needed for scripts/touchbistro_scraper.py
+selenium>=4.20
+google-cloud-storage>=2.16  # optional, for --gcs-bucket
+python-dotenv>=1.0

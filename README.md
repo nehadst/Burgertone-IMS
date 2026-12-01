@@ -1,200 +1,129 @@
-# Burgertone Inventory Management System (IMS)
-
-Welcome to the **Burgertone Inventory Management System**, a robust and intelligent platform designed to streamline restaurant operations by integrating daily sales data, managing inventory, and enhancing decision-making processes. Built specifically for Burgertone, this system leverages modern technologies to improve efficiency, reduce waste, and ensure optimal stock levels for smooth operations.
-
----
-
-
-Run frontend:
-
-python3 -m http.server 3000
-
-Run backend:
-
-python3 run_backend.py
-
-## 🚀 Features
-
-### 1. Data Integration
-- **TouchBistro Integration**:
-  - Automates data import from daily CSV exports using a custom Selenium web scraper.
-  - Consolidates daily sales, inventory usage, and performance metrics into a unified database.
-- **Real-time Updates**:
-  - Ensures the latest data is always available for reporting and analysis.
-
-### 2. Inventory Management
-- **Stock Tracking**:
-  - Monitors inventory levels and sends low-stock alerts.
-- **Predictive Restocking**:
-  - Uses AI-powered analytics to predict inventory needs based on sales trends, holidays, and historical data.
-- **Ingredient Usage Monitoring**:
-  - Tracks ingredient depletion based on daily sales.
-
-### 3. Employee Scheduling (Planned for Future Updates)
-- Optimizes staff schedules based on projected busy periods.
-- Minimizes labor costs while maintaining efficient operations.
-
-### 4. Reporting and Analytics
-- **Interactive Dashboards**:
-  - Provides insights into daily, weekly, and monthly sales trends using Chart.js.
-- **Custom Reports**:
-  - Exports inventory and sales reports for operational planning.
-- **Shift Analysis**:
-  - Evaluates employee productivity and peak working hours (future feature).
-
-### 5. User-Friendly Interface
-- **Admin Panel**:
-  - Allows managers to manually upload CSV files, adjust inventory levels, and generate reports.
-- **Secure Access**:
-  - Implements role-based authentication for secure data handling.
-
----
-
-## 🛠️ Technology Stack
-
-### Frontend
-- **React.js**: Interactive and responsive user interface.
-- **Chart.js**: Real-time visualizations for inventory and sales data.
-
-### Backend
-- **Python (Flask)**: Backend logic and API development.
-- **GCP & SQL**: Databases for storing and managing inventory, sales, and employee data.
-
-### Data Integration
-- **Selenium**: Web scraper for automating TouchBistro data exports.
-- **Pandas**: Data cleaning and transformation.
-
-### Other Tools
-- **TouchBistro POS**: Source of sales and inventory data.
-- **Docker**: For containerization and easy deployment.
-
----
-
-## 📊 Architecture
-
-1. **Data Collection**:
-   - Selenium scraper automates daily data exports from TouchBistro.
-   - CSV files are parsed and transformed using Pandas.
-
-2. **Data Storage**:
-   - All data is stored in a SQL database, designed for efficient querying and reporting.
-
-3. **User Interface**:
-   - React.js frontend allows managers to view inventory levels, visualize trends, and manage operations.
-
-4. **AI and Analytics**:
-   - Predictive algorithms provide restocking suggestions and employee scheduling insights.
-
----
-
-## 📅 Roadmap
-
-- [x] Automate daily CSV exports using Selenium.
-- [x] Integrate TouchBistro data into the IMS database.
-- [x] Create low-stock notifications.
-- [x] Build React-based dashboards with real-time visualizations.
-- [x] Implement predictive analytics for inventory restocking.
-- [x] Develop employee scheduling optimization feature.
-- [ ] Create APIs for third-party integrations (e.g., accounting software).
-
-
-## 🤝 Contributing
-
-I welcome contributions to the Burgertone Inventory Management System! Here's how you can get involved:
-
-### 🛠️ How to Contribute
-
-1. **Fork the Repository**:  
-   - Click the "Fork" button on the top-right corner of the repository page to create your copy of the project.
-
-2. **Clone Your Fork**:  
-   - Clone the repository to your local machine:
-     ```bash
-     git clone https://github.com/yourusername/Burgertone-IMS.git
-     cd Burgertone-IMS
-     ```
-
-3. **Create a Branch**:  
-   - Create a new branch for your feature or bug fix:
-     ```bash
-     git checkout -b feature/your-feature-name
-     ```
-
-4. **Make Changes**:  
-   - Implement your feature, enhancement, or bug fix.
-   - Ensure your changes adhere to the project's style and standards.
-
-5. **Test Your Changes**:  
-   - Run existing tests and, if applicable, write new tests for your changes.
-   - Make sure all tests pass before proceeding.
-
-6. **Commit Your Changes**:  
-   - Add descriptive and meaningful commit messages:
-     ```bash
-     git add .
-     git commit -m "Add a detailed description of your changes"
-     ```
-
-7. **Push to Your Fork**:  
-   - Push your changes to your forked repository:
-     ```bash
-     git push origin feature/your-feature-name
-     ```
-
-8. **Open a Pull Request**:  
-   - Go to the original repository and click "New Pull Request."
-   - Provide a clear description of your changes and link any related issues.
-
----
-
-### ✨ Guidelines for Contributions
-
-- Ensure all code follows the project's style guide.
-- Write clear, concise, and descriptive commit messages.
-- Include comments and documentation where necessary.
-- Run tests to ensure your changes do not introduce bugs.
-- Be respectful and collaborative in your communication with other contributors.
-
----
-
-### 🧑‍💻 Need Help?
-
-If you're unsure about where to start or have any questions, feel free to open an issue or contact me via email. I am happy to help you contribute to the project!
-Or you can simply contact me at [nehad.st@gmail.com](mailto:nehad.st@gmail.com)
-
-
----
-
-### 📝 License
-
-This project is licensed under the **MIT License**. 
-
-You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the following conditions:
-
-- Include the original copyright notice and this permission notice in all copies or substantial portions of the Software.
-
-For more details, see the [LICENSE](LICENSE) file.
-
----
-
-## 🙌 Acknowledgments
-
-I would like to thank the following for their contributions and support:
-
-- **TouchBistro** for providing the point-of-sale data used in this project.
-- **React.js**, **Flask**, **Chart.js**, and **Selenium**: The open-source tools that made this project possible.
-- The Burgertone team for inspiration and input on inventory management challenges.
-
----
-
-## 📞 Contact
-
-We’d love to hear from you! Feel free to reach out through any of the following channels:
-
-- **Connect on LinkedIn**: [Nehad Shikh Trab](https://linkedin.com/in/nehad-st)
-- **Email**: [nehad.st@gmail.com](mailto:nehad.st@gmail.com)
-- **Visit the Restaurant**: Check out Burgertone's official page at [burgertone.com](https://burgertone.com)
-
-I appreciate your interest in the Burgertone Inventory Management System. Whether you have feedback, suggestions, or just want to say hello, don't hesitate to get in touch!
-
-
+# Burgertone IMS
+
+Sales reporting, demand forecasting and ingredient reordering for Burgertone,
+built on the daily TouchBistro exports.
+
+* **Sales**: daily and weekday sales, per-item tables, period-over-period
+  changes, CSV export.
+* **Forecast**: next 14 days per menu item with an 80% range, plus how accurate
+  the model has actually been on each item.
+* **Inventory**: on-hand stock from your counts, deliveries, waste and recipe
+  usage, with order suggestions sized for lead time and a 95% service level.
+* **Recipes**: menu item → ingredients, pre-filled with the real Burgertone
+  menu (edit the quantities to match your kitchen).
+
+## Run it
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python run.py
+```
+
+Open http://127.0.0.1:8000. With no exports in `data/reports/`, the app
+generates **demo data** (clearly badged in the header) so you can click around.
+The first start trains the model in the background (about 25 seconds). After
+that it is cached until the data changes.
+
+## Add your sales data
+
+Put one TouchBistro **Sales Dashboard** CSV per day in `data/reports/`, named
+with the date (`2026-11-29.csv` or the default
+`Burgertone-SalesDashboard-2026-11-29-2026-11-29.csv`). Or use **Upload CSV**
+in the app. A plain table with `date,item_name,quantity,sales` columns also
+works. Then press **Refresh**.
+
+* `python -m scripts.touchbistro_scraper --yesterday` downloads exports for you
+  (needs `pip install -r requirements-scraper.txt` and your login in `.env`).
+* Set `GCS_BUCKET=burgertone` in `.env` to pull exports the old scraper
+  uploaded to Google Cloud Storage (uses `GOOGLE_APPLICATION_CREDENTIALS`).
+* Item names that drift in the POS (`Clssic Combo`, `Classic Meal Deal`) are
+  merged by `data/item_aliases.json`. Matching is exact, case-insensitive.
+
+## Forecasting: what's used and why
+
+The app backtests several methods on **your own history** and uses whichever
+is most accurate. It trains on data up to a cutoff, forecasts the next 14
+days, compares with what really sold, and repeats from 6 cutoffs. Nothing
+from the test days is visible during training.
+
+| Method | What it is |
+| --- | --- |
+| Same weekday last week | The baseline everything has to beat |
+| 4-week weekday average | The usual restaurant rule of thumb |
+| **Gradient-boosted trees** | One model across all items (scikit-learn HistGradientBoosting, the LightGBM algorithm), Poisson loss for counts |
+| Ensemble | Average of the two above |
+
+Why gradient boosting replaced the per-item random forest:
+
+* **One model for all items.** Slow sellers learn weekday, holiday and
+  seasonal patterns from busy ones. This global-model approach won the M5
+  retail forecasting competition.
+* **Count-aware.** Poisson loss handles small integers and zero days properly.
+* **Direct multi-day forecasts.** Each of the next 14 days is predicted from
+  information available today, with no frozen inputs and no recursion.
+* **Calendar aware.** It uses Ontario holidays, same time last year, and
+  restaurant-wide trends.
+
+Benchmark on the demo data (`python -m scripts.compare_models`, 6 folds × 14
+days, 2,106 item-days). Error is WAPE: units missed ÷ units sold. Lower is
+better.
+
+| Method | Error | Bias | Item R² |
+| --- | ---: | ---: | ---: |
+| **Gradient-boosted trees (in use)** | **44.0%** | −1.4% | 0.12 |
+| Ensemble | 45.1% | +1.0% | 0.08 |
+| Holt-Winters (statsmodels) | 45.2% | +4.8% | 0.11 |
+| 4-week weekday average | 48.4% | +3.4% | −0.03 |
+| Old random forest | 51.6% | +8.8% | −0.22 |
+| Same weekday last week | 60.8% | +3.3% | −0.68 |
+
+Run `compare_models` again on your real exports; the numbers will differ. Item-level
+daily counts are noisy (a miss of 1 on an item selling 2 a day is 50%), so
+expect errors in this range. What matters for ordering is the summed
+ingredient usage, which is much more stable.
+
+### What was wrong with the old version
+
+* The dashboard's R² was `Math.random()` (0.705 hard-coded for Classic).
+* Training features (7/30-day averages) included the day being predicted, and
+  rows were shuffled before testing, so the scores were meaningless. Its
+  reported item R² of 0.20 is −0.22 on real future days.
+* Days an item sold zero were missing, so every average was inflated (the old
+  RF over-forecasts by ~9%) and "last week" meant "7 rows ago".
+* All 7 forecast days got identical inputs apart from the weekday.
+* Name matching used partial regexes: anything containing "classic" was
+  counted as a Classic burger.
+* Historical charts used "last N rows", not "last N days".
+* AI insights called OpenAI `o1-preview`, which has been retired. The new
+  insights are plain calculations from the data.
+
+## Layout
+
+```
+app/
+  data/          TouchBistro parser, aliases, daily sales panel, demo generator
+  forecasting/   leak-free features, candidate models, backtest + selection
+  reporting.py   sales reports
+  inventory.py   SQLite ingredients/recipes/stock ledger + reorder planning
+  insights.py    plain-language insights
+  api/routes.py  JSON API (/api/...)
+web/             dashboard (plain JS + Chart.js, no build step)
+scripts/         compare_models.py, touchbistro_scraper.py
+tests/           pytest suite
+```
+
+## Settings (`.env`)
+
+| Variable | Default | |
+| --- | --- | --- |
+| `REPORTS_DIR` | `data/reports` | Where daily exports live |
+| `ALLOW_DEMO` | `1` | Generate demo data when there are no exports |
+| `GCS_BUCKET`, `GCS_PREFIX` | none, `reports/` | Sync exports from Cloud Storage |
+| `HOLIDAY_COUNTRY`, `HOLIDAY_SUBDIV` | `CA`, `ON` | Holiday calendar |
+| `FORECAST_HORIZON` | `14` | Days ahead |
+| `BACKTEST_FOLDS` | `6` | Backtest cutoffs |
+| `SERVICE_LEVEL` | `0.95` | Chance of not running out before the next delivery |
+| `DB_PATH` | `data/burgertone.db` | Ingredient/recipe/stock database |
+
+Run the tests with `.venv/bin/python -m pytest`.
